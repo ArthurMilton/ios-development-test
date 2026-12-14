@@ -1,0 +1,38 @@
+name: Apple Development Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-macos:
+    runs-on: xcode-27
+    timeout-minutes: 5
+
+    steps:
+      - name: Check macOS
+        run: sw_vers
+
+      - name: Check Hardware
+        run: |
+          uname -m
+          sysctl -n hw.ncpu
+          sysctl -n hw.memsize
+          df -h
+
+      - name: Check Xcode
+        run: xcodebuild -version
+
+      - name: Check Swift
+        run: swift --version
+
+      - name: Check Apple SDKs
+        run: xcodebuild -showsdks
+
+      - name: Check iOS Simulators
+        run: xcrun simctl list devices available
+
+      - name: Test Swift
+        run: swift -e 'print("Hello, Apple Development!")'
